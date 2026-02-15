@@ -1,0 +1,842 @@
+.parallax-clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+// Cloud base styles
+.cloud {
+  position: absolute;
+  background-image: url('../../../../public/assets/images/cloud.png'); // Your cloud image path
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.9;
+  filter: brightness(1.1); // Slight brightness for better visibility
+}
+
+// Cloud Layer 1 - Far background clouds (2x bigger, 1.5x faster)
+.cloud-layer-1 {
+  .cloud {
+    width: 240px; // 2x bigger (was 120px)
+    height: 120px; // 2x bigger (was 60px)
+    
+    &:nth-child(1) {
+      top: -10%;
+      left: 5%;
+      animation: cloudFloat1 53s linear infinite; // 1.5x faster (was 80s)
+      opacity: 0.7;
+    }
+    &:nth-child(2) {
+      top: -25%;
+      left: 70%;
+      animation: cloudFloat2 60s linear infinite; // 1.5x faster (was 90s)
+      opacity: 0.6;
+    }
+    &:nth-child(3) {
+      top: -45%;
+      left: 25%;
+      animation: cloudFloat3 67s linear infinite; // 1.5x faster (was 100s)
+      opacity: 0.65;
+    }
+    &:nth-child(4) {
+      top: -65%;
+      left: 80%;
+      animation: cloudFloat4 57s linear infinite; // 1.5x faster (was 85s)
+      opacity: 0.7;
+    }
+  }
+}
+
+// Cloud Layer 2 - Middle distance clouds (2x bigger, 1.5x faster)
+.cloud-layer-2 {
+  .cloud {
+    width: 360px; // 2x bigger (was 180px)
+    height: 180px; // 2x bigger (was 90px)
+    
+    &:nth-child(1) {
+      top: -15%;
+      left: 60%;
+      animation: cloudFloat5 40s linear infinite; // 1.5x faster (was 60s)
+      opacity: 0.8;
+    }
+    &:nth-child(2) {
+      top: -35%;
+      left: 15%;
+      animation: cloudFloat6 47s linear infinite; // 1.5x faster (was 70s)
+      opacity: 0.75;
+    }
+    &:nth-child(3) {
+      top: -55%;
+      left: 45%;
+      animation: cloudFloat7 43s linear infinite; // 1.5x faster (was 65s)
+      opacity: 0.85;
+    }
+    &:nth-child(4) {
+      top: -75%;
+      left: 30%;
+      animation: cloudFloat8 50s linear infinite; // 1.5x faster (was 75s)
+      opacity: 0.8;
+    }
+  }
+}
+
+// Cloud Layer 3 - Close clouds (2x bigger, 1.5x faster)
+.cloud-layer-3 {
+  .cloud {
+    width: 480px; // 2x bigger (was 240px)
+    height: 240px; // 2x bigger (was 120px)
+    
+    &:nth-child(1) {
+      top: -5%;
+      left: 20%;
+      animation: cloudFloat9 27s linear infinite; // 1.5x faster (was 40s)
+      opacity: 0.9;
+    }
+    &:nth-child(2) {
+      top: -30%;
+      left: 75%;
+      animation: cloudFloat10 33s linear infinite; // 1.5x faster (was 50s)
+      opacity: 0.95;
+    }
+    &:nth-child(3) {
+      top: -50%;
+      left: 10%;
+      animation: cloudFloat11 30s linear infinite; // 1.5x faster (was 45s)
+      opacity: 0.9;
+    }
+    &:nth-child(4) {
+      top: -70%;
+      left: 55%;
+      animation: cloudFloat12 37s linear infinite; // 1.5x faster (was 55s)
+      opacity: 0.92;
+    }
+  }
+}
+
+// DOWNWARD CLOUD ANIMATIONS - 1.5x faster with bigger clouds
+@keyframes cloudFloat1 {
+  0% { transform: translateX(0) translateY(-100px); }
+  100% { transform: translateX(-50px) translateY(100vh); }
+}
+
+@keyframes cloudFloat2 {
+  0% { transform: translateX(0) translateY(-150px); }
+  100% { transform: translateX(80px) translateY(100vh); }
+}
+
+@keyframes cloudFloat3 {
+  0% { transform: translateX(0) translateY(-200px); }
+  100% { transform: translateX(-30px) translateY(100vh); }
+}
+
+@keyframes cloudFloat4 {
+  0% { transform: translateX(0) translateY(-120px); }
+  100% { transform: translateX(60px) translateY(100vh); }
+}
+
+@keyframes cloudFloat5 {
+  0% { transform: translateX(0) translateY(-180px); }
+  100% { transform: translateX(-70px) translateY(100vh); }
+}
+
+@keyframes cloudFloat6 {
+  0% { transform: translateX(0) translateY(-220px); }
+  100% { transform: translateX(40px) translateY(100vh); }
+}
+
+@keyframes cloudFloat7 {
+  0% { transform: translateX(0) translateY(-160px); }
+  100% { transform: translateX(-90px) translateY(100vh); }
+}
+
+@keyframes cloudFloat8 {
+  0% { transform: translateX(0) translateY(-250px); }
+  100% { transform: translateX(100px) translateY(100vh); }
+}
+
+@keyframes cloudFloat9 {
+  0% { transform: translateX(0) translateY(-140px); }
+  100% { transform: translateX(-120px) translateY(100vh); }
+}
+
+@keyframes cloudFloat10 {
+  0% { transform: translateX(0) translateY(-190px); }
+  100% { transform: translateX(70px) translateY(100vh); }
+}
+
+@keyframes cloudFloat11 {
+  0% { transform: translateX(0) translateY(-230px); }
+  100% { transform: translateX(-110px) translateY(100vh); }
+}
+
+@keyframes cloudFloat12 {
+  0% { transform: translateX(0) translateY(-170px); }
+  100% { transform: translateX(130px) translateY(100vh); }
+}
+
+
+.balloon-content {
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.3) 70%);
+  box-shadow: inset -10px -10px 20px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.balloon-image {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.balloon-string {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 1;
+  height: 2px;
+  
+  line {
+    stroke: #666;
+    stroke-width: 2;
+    stroke-dasharray: 5, 5;
+  }
+}
+
+// Pop effect with your GIF
+.balloon.popped::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  background: url('/assets/gifs/pop-effect.gif') no-repeat center center;
+  background-size: contain;
+  transform: translate(-50%, -50%) scale(0);
+  animation: gifExplosion 0.8s ease-out forwards;
+  z-index: 100;
+  pointer-events: none;
+}
+
+@keyframes balloonShrink {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0.1);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes gifExplosion {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+.gift-box {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: bottom 1.5s cubic-bezier(0.34, 1.56, 0.64, 1); // Bounce effect
+  cursor: pointer;
+  z-index: 10;
+  
+  // Initial state (below screen)
+  bottom: -270px;
+  
+  // Final state (set by TypeScript)
+  &.risen {
+    bottom: 14%;
+  }
+  
+  &:hover {
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+
+.gift-image {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  transition: all 0.5s ease;
+}
+
+.balloon {
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform-origin: center bottom;
+  
+  // Initial state - balloons start below screen
+  &.rising {
+    animation: balloonRise 1.5s ease-out forwards;
+  }
+  
+  &:hover:not(.popped) {
+    transform: scale(1.05);
+  }
+  
+  &.popped {
+    animation: balloonShrink 0.5s ease-out forwards;
+    pointer-events: none;
+  }
+}
+
+// Balloon rise animation
+@keyframes balloonRise {
+  0% {
+    transform: translateY(100vh); // Start below screen
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0); // Reach final position
+    opacity: 1;
+  }
+}
+
+.gift-box img[src*="gift-opened"] {
+  animation: giftSparkle 1s infinite;
+}
+
+@keyframes giftSparkle {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg); 
+  }
+  25% { 
+    transform: scale(1.1) rotate(5deg); 
+  }
+  75% { 
+    transform: scale(1.1) rotate(-5deg); 
+  }
+}
+
+.game-info {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.9);
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  
+  .progress {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  .timer-info {
+    color: #FF6B6B;
+    font-weight: bold;
+  }
+}
+
+.game-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loading-spinner {
+  font-size: 4rem;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+// Balloon color variations
+.balloon[style*="#FF6B6B"] .balloon-content {
+  background: radial-gradient(circle at 30% 30%, #FF6B6B 0%, #FF5252 100%);
+}
+
+.balloon[style*="#4ECDC4"] .balloon-content {
+  background: radial-gradient(circle at 30% 30%, #4ECDC4 0%, #26A69A 100%);
+}
+
+.balloon[style*="#FFD166"] .balloon-content {
+  background: radial-gradient(circle at 30% 30%, #FFD166 0%, #FFB74D 100%);
+}
+
+.balloon[style*="#6A0572"] .balloon-content {
+  background: radial-gradient(circle at 30% 30%, #6A0572 0%, #4A036B 100%);
+}
+
+.balloon[style*="#118AB2"] .balloon-content {
+  background: radial-gradient(circle at 30% 30%, #118AB2 0%, #0A6A8A 100%);
+}
+
+// ========== VICTORY SCREEN STYLES ==========
+
+// Full Screen Victory Overlay
+.fullscreen-victory-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, 
+    rgba(255, 215, 0, 0.9) 0%,
+    rgba(255, 105, 180, 0.9) 50%,
+    rgba(135, 206, 250, 0.9) 100%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInVictory 0.8s ease-out;
+  overflow: hidden; // CRITICAL: Prevent overflow
+}
+
+@keyframes fadeInVictory {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+// Animated Background - FIXED BOUNDS
+.victory-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  
+  .confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #FFD700;
+    animation: fallConfetti 5s linear infinite;
+    
+    &:nth-child(1) { left: 10%; animation-delay: 0s; background: #FF6B6B; }
+    &:nth-child(2) { left: 20%; animation-delay: 1s; background: #4ECDC4; }
+    &:nth-child(3) { left: 30%; animation-delay: 2s; background: #FFD166; }
+    &:nth-child(4) { left: 70%; animation-delay: 3s; background: #6A0572; }
+    &:nth-child(5) { left: 90%; animation-delay: 4s; background: #118AB2; }
+  }
+  
+  .pulse-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vmin; // Use vmin instead of percentage
+    height: 100vmin;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+}
+
+@keyframes fallConfetti {
+  0% { 
+    transform: translateY(-100px) rotate(0deg); 
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(100vh) rotate(360deg); 
+    opacity: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+// Enhanced Sun Ray Effect - FIXED SIZE
+.sun-ray-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(300px, 80vmin); // Responsive max size
+  height: min(300px, 80vmin);
+  pointer-events: none;
+  z-index: 1;
+  
+  .ray {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, #FFFFFF, transparent);
+    height: 4px;
+    width: min(150px, 40vmin); // Responsive width
+    top: 50%;
+    left: 50%;
+    transform-origin: 0 0;
+    opacity: 0.7;
+    animation: rayRotate 4s linear infinite;
+    
+    &.ray-1 { transform: rotate(0deg); animation-delay: 0s; }
+    &.ray-2 { transform: rotate(45deg); animation-delay: 0.5s; }
+    &.ray-3 { transform: rotate(90deg); animation-delay: 1s; }
+    &.ray-4 { transform: rotate(135deg); animation-delay: 1.5s; }
+    &.ray-5 { transform: rotate(180deg); animation-delay: 2s; }
+    &.ray-6 { transform: rotate(225deg); animation-delay: 2.5s; }
+    &.ray-7 { transform: rotate(270deg); animation-delay: 3s; }
+    &.ray-8 { transform: rotate(315deg); animation-delay: 3.5s; }
+  }
+}
+
+@keyframes rayRotate {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.3; }
+}
+
+// Victory Container - FIXED SCROLLING
+.victory-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  max-width: 95vw; // Use viewport units
+  width: 100%;
+  max-height: 95vh;
+  padding: 20px;
+  overflow: hidden; // Prevent internal overflow
+}
+
+// Celebration Header - COMPACT
+.celebration-header {
+  margin-bottom: 20px;
+  
+  .victory-title {
+    font-size: clamp(2rem, 8vw, 4rem); // Responsive font size
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+    animation: bounceTitle 2s ease-in-out infinite;
+  }
+  
+  .victory-subtitle {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  }
+  
+  .celebration-emoji {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    animation: pulseEmoji 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes bounceTitle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes pulseEmoji {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+// Fullscreen Reward Card - COMPACT
+.fullscreen-reward-card {
+  animation: slowReveal 2s ease-out forwards;
+  opacity: 0;
+  transform: scale(0.8);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: clamp(20px, 5vw, 40px);
+  box-shadow: 
+    0 20px 60px rgba(0,0,0,0.3),
+    0 0 0 4px #FFD700,
+    0 0 40px rgba(255, 215, 0, 0.8);
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  max-width: min(600px, 90vw);
+  margin: 0 auto;
+  border: 6px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  overflow: hidden;
+  
+  &:hover {
+    transform: scale(1.02);
+    box-shadow: 
+      0 25px 80px rgba(0,0,0,0.4),
+      0 0 0 6px #FFD700,
+      0 0 60px rgba(255, 215, 0, 1);
+  }
+  
+  @keyframes slowReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #FFD166, #6A0572, #118AB2);
+    border-radius: 26px;
+    z-index: -1;
+    animation: borderGlow 3s ease-in-out infinite;
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.reward-header {
+  margin-bottom: 20px;
+  
+  .trophy {
+    font-size: clamp(3rem, 10vw, 4rem);
+    margin-bottom: 10px;
+    animation: spinTrophy 3s ease-in-out infinite;
+  }
+  
+  h2 {
+    color: #FF6B6B;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    margin: 0;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+  }
+}
+
+@keyframes spinTrophy {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(5deg) scale(1.1); }
+  75% { transform: rotate(-5deg) scale(1.1); }
+}
+
+.reward-content {
+  margin: 20px 0;
+  
+  .text-reward-large {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: bold;
+    color: #333;
+    line-height: 1.4;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.8);
+    word-wrap: break-word;
+  }
+  
+  .image-reward-large {
+    max-width: min(300px, 70vw);
+    max-height: min(300px, 50vh);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+  
+  .empty-reward-large {
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: #FF6B6B;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+}
+
+.reward-footer {
+  margin-top: 20px;
+  
+  .click-instruction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: #666;
+    flex-wrap: wrap;
+    
+    .click-arrow {
+      animation: bounceArrow 1s ease-in-out infinite;
+    }
+    
+    .click-text {
+      font-weight: bold;
+    }
+  }
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+// Floating Elements - CONTAINED
+.floating-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden; // Contain floating elements
+  
+  div {
+    position: absolute;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    animation: floatAround 6s ease-in-out infinite;
+    
+    &.floating-star { top: 10%; left: 5%; animation-delay: 0s; }
+    &.floating-balloon { top: 15%; right: 8%; animation-delay: 1s; }
+    &.floating-confetti { bottom: 25%; left: 10%; animation-delay: 2s; }
+    &.floating-heart { bottom: 15%; right: 5%; animation-delay: 3s; }
+    &.floating-sparkle { top: 30%; left: 50%; animation-delay: 4s; }
+  }
+}
+
+@keyframes floatAround {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  25% { 
+    transform: translate(10px, -10px) rotate(90deg) scale(1.1);
+    opacity: 1;
+  }
+  50% { 
+    transform: translate(-8px, 8px) rotate(180deg) scale(0.9);
+    opacity: 0.8;
+  }
+  75% { 
+    transform: translate(5px, 12px) rotate(270deg) scale(1.05);
+    opacity: 1;
+  }
+}
+
+// ========== RESPONSIVE DESIGN ==========
+@media (max-width: 768px) {
+  .game-info {
+    top: 10px;
+    left: 10px;
+    padding: 10px;
+    
+    .progress {
+      font-size: 1rem;
+    }
+  }
+  
+  .game-controls {
+    top: 10px;
+    right: 10px;
+    flex-direction: column;
+  }
+  
+  .gift-image {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .balloon.popped::before {
+    width: 80px;
+    height: 80px;
+  }
+  
+  // Victory screen mobile adjustments
+  .celebration-header .victory-title {
+    font-size: 2.5rem;
+  }
+  
+  .celebration-header .victory-subtitle {
+    font-size: 1.5rem;
+  }
+  
+  .fullscreen-reward-card {
+    padding: 20px;
+    margin: 20px;
+  }
+  
+  .reward-content .text-reward-large,
+  .reward-content .empty-reward-large {
+    font-size: 1.6rem;
+  }
+  
+  .reward-header h2 {
+    font-size: 2rem;
+  }
+  
+  .reward-content .image-reward-large {
+    max-width: 200px;
+    max-height: 200px;
+  }
+  
+  .sun-ray-effect {
+    width: 200px;
+    height: 200px;
+    
+    .ray {
+      width: 100px;
+    }
+  }
+  
+  // Additional mobile fixes for victory screen
+  .victory-container {
+    padding: 10px;
+  }
+  
+  .celebration-header {
+    margin-bottom: 15px;
+  }
+  
+  .reward-content {
+    margin: 15px 0;
+  }
+}

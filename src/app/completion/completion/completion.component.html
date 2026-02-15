@@ -1,0 +1,94 @@
+<div class="completion-container">
+  <header class="completion-header">
+    <h1>🎓 Lesson Complete! 🎓</h1>
+    
+  </header>
+
+  <!-- Item Review Section -->
+  <div class="review-section" *ngIf="!showQuiz">
+    
+    <div class="items-grid">
+      <div *ngFor="let item of items" class="item-card" (click)="speakItemName(item)">
+        
+        <div class="item-image-container">
+          <img [src]="item.imageUrl" [alt]="item.name" class="item-image">
+        </div>
+        <div class="item-name">{{ item.name }}</div>
+      </div>
+    </div>
+
+    <div class="completion-actions">
+      <button (click)="playAgain()" class="btn btn-secondary">
+        🎮 Play Again
+      </button>
+      <button (click)="backToHome()" class="btn btn-outline">
+        🏠 Back to Home
+      </button>
+    </div>
+  </div>
+
+  <!-- Quiz Section -->
+  <div class="quiz-section" *ngIf="showQuiz">
+    <div class="quiz-header">
+      <h2>Quick Quiz</h2>
+      <div class="quiz-progress">
+        <div class="progress-bar">
+          <div 
+            class="progress-fill" 
+            [style.width.%]="getQuizProgress()"></div>
+        </div>
+        <span class="progress-text">
+          {{ currentQuizIndex + 1 }} / {{ items.length }}
+        </span>
+      </div>
+    </div>
+
+    <div *ngIf="currentQuizIndex < items.length" class="quiz-content">
+      <div class="quiz-question">
+        <h3>What is this item called?</h3>
+      </div>
+      
+      <div class="quiz-image-container">
+        <img 
+          [src]="items[currentQuizIndex].imageUrl" 
+          [alt]="items[currentQuizIndex].name"
+          class="quiz-image">
+      </div>
+
+      <div class="quiz-answer">
+        <p>Say the name out loud!</p>
+        <div class="voice-feedback">
+          <span class="voice-indicator">🎤 Listening...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Results -->
+    <div *ngIf="currentQuizIndex >= items.length" class="quiz-results">
+      <h3>Quiz Complete! 🎉</h3>
+      <div class="score-display">
+        <div class="score-circle">
+          <span class="score-number">{{ quizScore }}/{{ items.length }}</span>
+        </div>
+        <p class="score-text">{{ getQuizScoreText() }}</p>
+      </div>
+      
+      <div class="quiz-actions">
+        <button (click)="playAgain()" class="btn btn-primary">
+          🎮 Play Again
+        </button>
+        <button (click)="backToHome()" class="btn btn-secondary">
+          🏠 Back to Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration -->
+  <div class="celebration">
+    <div class="confetti">🎉</div>
+    <div class="confetti">🌟</div>
+    <div class="confetti">🎈</div>
+    <div class="confetti">👍</div>
+  </div>
+</div>

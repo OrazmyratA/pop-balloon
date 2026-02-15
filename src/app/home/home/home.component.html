@@ -1,0 +1,22 @@
+<div class="home-container">
+  <h1>🎈 Pop Balloon 🎈</h1>
+  
+  <div class="game-actions">
+    <button routerLink="/game" class="btn btn-primary">Start Game</button>
+    <button routerLink="/settings" class="btn btn-secondary">Settings</button>
+  </div>
+
+  <div class="instructions">
+    <h3>How to Play:</h3>
+    <p>🎯 Shout the item names to pop balloons!</p>
+    <p>🎁 Collect gifts when you pop all balloons!</p>
+  </div>
+
+  <div class="compatibility-warning" *ngIf="compatibilityIssues.length > 0">
+  <h4>⚠️ Compatibility Notice</h4>
+  <ul>
+    <li *ngFor="let issue of compatibilityIssues">{{ issue }}</li>
+  </ul>
+  <p><strong>Recommended:</strong> Use Chrome or Edge for best experience</p>
+</div>
+</div>

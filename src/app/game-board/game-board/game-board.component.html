@@ -1,0 +1,196 @@
+<div #gameContainer class="game-container" [style.height.px]="windowHeight">
+  <!-- Parallax Cloud Layers -->
+  <div class="parallax-clouds">
+    <div class="cloud-layer-1">
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+        </div>
+        
+        <!-- Layer 2 - Middle distance clouds (4 clouds) -->
+        <div class="cloud-layer-2">
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+        </div>
+        
+        <!-- Layer 3 - Close clouds (4 clouds) -->
+        <div class="cloud-layer-3">
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+          <div class="cloud"></div>
+        </div>
+  </div>
+
+
+  
+  <!-- Balloons -->
+ <div 
+  *ngFor="let balloon of gameState.balloons"
+  class="balloon"
+  [class.rising]="shouldAnimateRise() && !balloon.isPopped"
+  [class.popped]="balloon.isPopped"
+  [style.left.px]="balloon.position.x"
+  [style.top.px]="balloon.position.y"
+  [style.width.px]="balloon.currentSize"
+  [style.height.px]="balloon.currentSize"
+  (click)="onBalloonClick(balloon.id)">
+  
+  <!-- Balloon Content -->
+  <div class="balloon-content">
+    <img 
+      [src]="balloon.item.imageUrl" 
+      [alt]="balloon.item.name"
+      class="balloon-image">
+  </div>
+  
+  <!-- Balloon String -->
+  <svg class="balloon-string" 
+       [style.transform]="calculateStringTransform(balloon)"
+       [style.width.px]="calculateStringLength(balloon)">
+    <line 
+      x1="0" 
+      y1="0" 
+      x2="100%" 
+      y2="0"
+      stroke="#666"
+      stroke-width="2"
+      stroke-dasharray="5,5"/>
+  </svg>
+</div>
+
+<!-- Gift Box -->
+<div 
+  class="gift-box"
+  [style.bottom]="giftPosition.bottom"
+  *ngIf="victoryPhase !== 'revealing' && victoryPhase !== 'displaying'">
+  <img [src]="giftImage" alt="Gift Box" class="gift-image">
+</div>
+
+  <!-- Gift Box - Show until victory reward appears -->
+  <div 
+    class="gift-box"
+    [style.bottom]="giftPosition.bottom"
+    *ngIf="victoryPhase !== 'revealing' && victoryPhase !== 'displaying'">
+    <img [src]="giftImage" alt="Gift Box" class="gift-image">
+  </div>
+
+  <!-- Game Info -->
+  <div class="game-info">
+    <div class="progress">
+      Popped: {{ gameState.poppedCount }} / {{ gameState.totalCount }}
+    </div>
+    <div class="timer-info" *ngIf="gameState.gameStatus === 'playing'">
+      🎯 Pop the balloons by clicking or saying their names!
+    </div>
+  </div>
+
+  <!-- Full Screen Victory Overlay -->
+  <div *ngIf="victoryPhase === 'revealing' || victoryPhase === 'displaying'" class="fullscreen-victory-overlay">
+    
+    <!-- Animated Background --> 
+    <div class="victory-background">
+      <div class="confetti"></div>
+      <div class="confetti"></div>
+      <div class="confetti"></div>
+      <div class="confetti"></div>
+      <div class="confetti"></div>
+      <div class="pulse-glow"></div>
+    </div>
+
+    <!-- Sun Ray Effect (Enhanced) -->
+    <div class="sun-ray-effect">
+      <div class="ray ray-1"></div>
+      <div class="ray ray-2"></div>
+      <div class="ray ray-3"></div>
+      <div class="ray ray-4"></div>
+      <div class="ray ray-5"></div>
+      <div class="ray ray-6"></div>
+      <div class="ray ray-7"></div>
+      <div class="ray ray-8"></div>
+    </div>
+
+    <!-- Main Victory Content -->
+    <div class="victory-container">
+      
+      <!-- Celebration Header -->
+      <div class="celebration-header">
+        <h1 class="victory-title">🎉 Amazing! 🎉</h1>
+      </div>
+
+      <!-- Reward Card (Centered) -->
+      <div class="fullscreen-reward-card" [style]="rewardCardStyle" (click)="continueToCompletion()">
+        
+        <div class="reward-header">
+          <!-- <div class="trophy">🏆</div> -->
+          <!-- <h2>Your Reward!</h2> -->
+        </div>
+
+        <div class="reward-content">
+          <div *ngIf="selectedGift?.type === 'text'" class="text-reward-large">
+            {{ selectedGift?.content }}
+          </div>
+          
+          <img *ngIf="selectedGift?.type === 'image' || selectedGift?.type === 'gif'"
+               [src]="selectedGift?.content" 
+               class="image-reward-large">
+               
+          <div *ngIf="selectedGift?.type === 'empty'" class="empty-reward-large">
+           <br>
+           
+          </div>
+        </div>
+
+        <!-- <div class="reward-footer">
+          <div class="click-instruction">
+            <span class="click-arrow">👇</span>
+            <span class="click-text">Tap anywhere to continue your adventure!</span>
+            <span class="click-arrow">👇</span>
+          </div>
+        </div> -->
+      </div>
+
+      <!-- Floating Celebration Elements -->
+      <div class="floating-elements">
+        <div class="floating-star">⭐</div>
+        <div class="floating-balloon">🎈</div>
+        <div class="floating-confetti">🎊</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-sparkle">✨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="game-controls">
+    <button (click)="returnToHome()" class="btn btn-secondary">
+      🏠 Home
+    </button>
+    <button (click)="restartGame()" class="btn btn-primary">
+      🔄 Restart
+    </button>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="loading-spinner">🎈</div>
+    <p>Loading balloons...</p>
+  </div>
+
+  <!-- Debug Controls (Lower z-index) -->
+  <!-- <div class="debug-controls" style="position: fixed; top: 10px; left: 10px; z-index: 999; background: rgba(0,0,0,0.8); padding: 10px; border-radius: 10px; color: white;">
+    <h4 style="margin: 0 0 10px 0;">Debug Tools</h4>
+    <button (click)="debugBalloons()" class="btn" style="background: #44ff44; color: black; margin: 5px;">
+      🐛 DEBUG BALLOONS
+    </button>
+    <button (click)="popAllBalloons()" class="btn" style="background: #4444ff; color: white; margin: 5px;">
+      💥 POP ALL BALLOONS
+    </button>
+    <button (click)="forceVictory()" class="btn" style="background: #ff4444; color: white; margin: 5px;">
+      🚀 FORCE VICTORY
+    </button>
+  </div> -->
+</div>

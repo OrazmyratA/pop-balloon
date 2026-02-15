@@ -1,0 +1,279 @@
+<div class="settings-container">
+  <header class="settings-header">
+    <h1>⚙️ Game Settings</h1>   
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tabs">
+    <button 
+      [class.active]="activeTab === 'items'" 
+      (click)="activeTab = 'items'"
+      class="tab-btn">
+      🎈 Balloon Items
+    </button>
+    <button 
+      [class.active]="activeTab === 'gifts'" 
+      (click)="activeTab = 'gifts'"
+      class="tab-btn">
+      🎁 Gift Rewards
+    </button>
+    <button 
+      [class.active]="activeTab === 'timer'" 
+      (click)="activeTab = 'timer'"
+      class="tab-btn">
+      ⏰ Size Timer
+    </button>
+  </nav>
+
+  <!-- Items Tab -->
+  <div *ngIf="activeTab === 'items'" class="tab-content">
+    <div class="add-item-form">
+      <h3>Add New Balloon Item</h3>
+      <div class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="newItem.name" 
+          placeholder="Item name (required)"
+          class="form-input">
+      </div>
+      
+      <div class="form-group">
+        <div class="upload-options">
+          <!-- Upload from Device -->
+          <button 
+            type="button"
+            (click)="toggleUploadMethod('item', 'upload')"
+            [class.active]="itemUploadMethod === 'upload'"
+            class="upload-method-btn">
+            📷 Upload Image/GIF
+          </button>
+          
+          <!-- Add from URL -->
+          <button 
+            type="button"
+            (click)="toggleUploadMethod('item', 'url')"
+            [class.active]="itemUploadMethod === 'url'"
+            class="upload-method-btn">
+            🌐 Add from URL
+          </button>
+        </div>
+
+        <!-- File Upload Input (shown when upload method is selected) -->
+        <div *ngIf="itemUploadMethod === 'upload'" class="upload-input">
+          <label class="file-upload-btn">
+            Choose File
+            <input 
+              type="file" 
+              (change)="onImageUpload($event, 'item')" 
+              accept="image/*, .gif"
+              hidden>
+          </label>
+          <span *ngIf="newItem.imageUrl && itemUploadMethod === 'upload'" class="file-name">
+            ✅ Image selected
+          </span>
+        </div>
+
+        <!-- URL Input (shown when URL method is selected) -->
+        <div *ngIf="itemUploadMethod === 'url'" class="url-input">
+          <input 
+            type="url" 
+            [(ngModel)]="newItem.imageUrl" 
+            placeholder="https://example.com/image.jpg or .gif"
+            class="form-input"
+            (blur)="validateImageUrl()">
+          <div *ngIf="urlError" class="error-message">{{ urlError }}</div>
+          <div *ngIf="newItem.imageUrl && !urlError" class="image-preview">
+            <img [src]="newItem.imageUrl" (error)="onImageError()" class="preview-image">
+            <span class="preview-text">✅ Preview loaded</span>
+          </div>
+        </div>
+      </div>
+
+      <button 
+        (click)="addItem()" 
+        [disabled]="!newItem.name || !newItem.imageUrl || urlError"
+        class="btn btn-primary">
+        Add Item
+      </button>
+    </div>
+
+    <div class="items-list">
+      <h3>Balloon Items ({{ settings.items.length }})</h3>
+      <div *ngIf="settings.items.length === 0" class="empty-state">
+        No items added yet. Add some items to play!
+      </div>
+      
+      <div *ngFor="let item of settings.items" class="item-card">
+        <div class="item-preview">
+          <img [src]="item.imageUrl" [alt]="item.name" class="item-image" (error)="onStoredImageError(item)">
+          <div class="item-info">
+            <span class="item-name">{{ item.name }}</span>
+            <span class="item-source">{{ getImageSource(item.imageUrl) }}</span>
+          </div>
+        </div>
+        <div class="item-actions">
+          <button 
+            (click)="toggleItemEnabled(item.id)"
+            [class.disabled]="!item.enabled"
+            class="toggle-btn">
+            {{ item.enabled ? '✅ Enabled' : '❌ Disabled' }}
+          </button>
+          <button 
+            (click)="removeItem(item.id)"
+            class="btn btn-danger">
+            🗑️ Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gifts Tab -->
+  <div *ngIf="activeTab === 'gifts'" class="tab-content">
+    <div class="add-gift-form">
+      <h3>Add New Gift Reward</h3>
+      <div class="form-group">
+        <select [(ngModel)]="newGift.type" class="form-select">
+          <option value="text">📝 Text Reward</option>
+          <option value="image">🖼️ Image Reward</option>
+          <option value="gif">🎬 GIF Reward</option>
+          <option value="empty">🎁 Empty Reward</option>
+        </select>
+      </div>
+
+      <div *ngIf="newGift.type === 'text'" class="form-group">
+        <input 
+          type="text" 
+          [(ngModel)]="newGift.content" 
+          placeholder="Enter reward text"
+          class="form-input">
+      </div>
+
+      <div *ngIf="newGift.type === 'image' || newGift.type === 'gif'" class="form-group">
+        <div class="upload-options">
+          <!-- Upload from Device -->
+          <button 
+            type="button"
+            (click)="toggleUploadMethod('gift', 'upload')"
+            [class.active]="giftUploadMethod === 'upload'"
+            class="upload-method-btn">
+            📷 Upload {{ newGift.type === 'gif' ? 'GIF' : 'Image' }}
+          </button>
+          
+          <!-- Add from URL -->
+          <button 
+            type="button"
+            (click)="toggleUploadMethod('gift', 'url')"
+            [class.active]="giftUploadMethod === 'url'"
+            class="upload-method-btn">
+            🌐 Add from URL
+          </button>
+        </div>
+
+        <!-- File Upload Input for Gifts -->
+        <div *ngIf="giftUploadMethod === 'upload'" class="upload-input">
+          <label class="file-upload-btn">
+            Choose File
+            <input 
+              type="file" 
+              (change)="onImageUpload($event, 'gift')" 
+              [accept]="newGift.type === 'gif' ? '.gif' : 'image/*'"
+              hidden>
+          </label>
+          <span *ngIf="newGift.content && giftUploadMethod === 'upload'" class="file-name">
+            ✅ File selected
+          </span>
+        </div>
+
+        <!-- URL Input for Gifts -->
+        <div *ngIf="giftUploadMethod === 'url'" class="url-input">
+          <input 
+            type="url" 
+            [(ngModel)]="newGift.content" 
+            [placeholder]="'https://example.com/' + (newGift.type === 'gif' ? 'animation.gif' : 'image.jpg')"
+            class="form-input"
+            (blur)="validateGiftUrl()">
+          <div *ngIf="giftUrlError" class="error-message">{{ giftUrlError }}</div>
+          <div *ngIf="newGift.content && !giftUrlError && (newGift.type === 'image' || newGift.type === 'gif')" class="image-preview">
+            <img [src]="newGift.content" (error)="onGiftImageError()" class="preview-image">
+            <span class="preview-text">✅ Preview loaded</span>
+          </div>
+        </div>
+      </div>
+
+      <button 
+        (click)="addGift()" 
+        [disabled]="(newGift.type === 'text' && !newGift.content) || 
+                   ((newGift.type === 'image' || newGift.type === 'gif') && !newGift.content) ||
+                   giftUrlError"
+        class="btn btn-primary">
+        Add Gift
+      </button>
+    </div>
+
+    <div class="gifts-list">
+      <h3>Gift Rewards ({{ settings.gifts.length }})</h3>
+      <div *ngIf="settings.gifts.length === 0" class="empty-state">
+        No gifts added yet. Add some rewards for the players!
+      </div>
+      
+<!-- In the gifts-list section, update line 230 -->
+<div *ngFor="let gift of settings.gifts" class="gift-card">
+  <div class="gift-preview">
+    <span class="gift-type">{{ gift.type }}:</span>
+    <span *ngIf="gift.type === 'text'" class="gift-content">{{ gift.content }}</span>
+    <img *ngIf="gift.type === 'image' || gift.type === 'gif'" 
+         [src]="gift.content" 
+         class="gift-image"
+         (error)="onStoredGiftImageError(gift)">
+    <span *ngIf="gift.type === 'empty'" class="gift-content">Empty Reward</span>
+    
+    <!-- Fix: Pass gift.content with fallback to empty string -->
+    <span class="gift-source">{{ getImageSource(gift.content || '') }}</span>
+  </div>
+  <div class="gift-actions">
+    <button 
+      (click)="toggleGiftEnabled(gift.id)"
+      [class.disabled]="!gift.enabled"
+      class="toggle-btn">
+      {{ gift.enabled ? '✅ Enabled' : '❌ Disabled' }}
+    </button>
+    <button 
+      (click)="removeGift(gift.id)"
+      class="btn btn-danger">
+      🗑️ Remove
+    </button>
+  </div>
+</div>
+    </div>
+  </div>
+
+  <!-- Timer Tab (unchanged) -->
+  <div *ngIf="activeTab === 'timer'" class="tab-content">
+    <div class="timer-settings">
+      <h3>Balloon Size Reduction Timer</h3>
+      <p>How often balloons shrink (in seconds)</p>
+      
+      <div class="slider-container">
+        <input 
+          type="range" 
+          [(ngModel)]="settings.sizeReductionTimer"
+          min="3" 
+          max="20" 
+          class="timer-slider">
+        <span class="timer-value">{{ settings.sizeReductionTimer }} seconds</span>
+      </div>
+      
+      <div class="timer-explanation">
+        <p>🎯 <strong>Current setting:</strong> Balloons will shrink by 10% every {{ settings.sizeReductionTimer }} seconds</p>
+        <p>⏱️ <strong>Range:</strong> 3 seconds (fast) to 20 seconds (slow)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="settings-actions">
+    <button (click)="cancel()" class="btn btn-secondary">Cancel</button>
+    <button (click)="saveSettings()" class="btn btn-primary">Save & Start Game</button>
+  </div>
+</div>

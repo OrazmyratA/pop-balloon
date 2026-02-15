@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist/pop-balloon/browser"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NG_CLI_ANALYTICS = "false"
+
+# Redirect all routes to index.html for Angular routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Optional: Cache static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,1 +1,75 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #87CEEB, #98FB98);
+  min-height: 100vh;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  margin: 10px;
+  transition: all 0.3s ease;
+  
+  &-primary {
+    background: #FF6B6B;
+    color: white;
+    
+    &:hover {
+      background: #FF5252;
+      transform: scale(1.05);
+    }
+  }
+  
+  &-secondary {
+    background: #4ECDC4;
+    color: white;
+    
+    &:hover {
+      background: #26A69A;
+      transform: scale(1.05);
+    }
+  }
+}
+
+.home-container {
+  text-align: center;
+  padding: 50px 20px;
+  
+  h1 {
+    font-size: 3rem;
+    color: #FF6B6B;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+  
+  .game-actions {
+    margin: 40px 0;
+  }
+  
+  .instructions {
+    background: rgba(255,255,255,0.8);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 400px;
+    margin: 0 auto;
+    
+    h3 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+    
+    p {
+      margin: 8px 0;
+      color: #555;
+    }
+  }
+}
